@@ -1,0 +1,194 @@
+
+import { useState } from 'react'
+import './App.css'
+
+function App() {
+  const [water, setWater] = useState(3)
+  const waterGoal = 8
+
+  const activities = [
+    { icon: '📚', name: 'Study', value: '2h 30m', goal: '4 hours', progress: 62 },
+    { icon: '😴', name: 'Sleep', value: '7h 20m', goal: '8 hours', progress: 92 },
+    { icon: '👟', name: 'Steps', value: '4,250', goal: '8,000 steps', progress: 53 },
+  ]
+
+  return (
+    <div className="app">
+
+      <aside className="sidebar">
+        <h1 className="logo">elora<span>.</span></h1>
+        <p className="sidebar-label">MENU</p>
+
+        <nav>
+          <a className="nav-item active" href="#overview">◫ Overview</a>
+          <a className="nav-item" href="#routine">◷ My Routine</a>
+          <a className="nav-item" href="#nutrition">♡ Nutrition</a>
+          <a className="nav-item" href="#study">▤ Study Planner</a>
+          <a className="nav-item" href="#activity">⌁ Activity</a>
+          <a className="nav-item" href="#ai">✧ Elora AI</a>
+          <a className="nav-item" href="#analytics">▥ Analytics</a>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="profile-avatar">S</div>
+          <div>
+            <strong>My Profile</strong>
+            <p>Personal account</p>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-content" id="overview">
+
+        <header className="topbar">
+          <div>
+            <p className="date">MONDAY, DECEMBER 01</p>
+            <h2>Good morning, Lilly! ✨</h2>
+            <p className="subtitle">Let's make today a little better.</p>
+          </div>
+
+          <div className="topbar-right">
+            <button className="notification">♧</button>
+            <div className="top-avatar">S</div>
+          </div>
+        </header>
+
+        <section className="welcome-card">
+          <div>
+            <p className="eyebrow">YOUR DAILY OVERVIEW</p>
+            <h2>A new day, a new opportunity.</h2>
+            <p>Small steps today lead to big changes tomorrow.</p>
+            <button className="primary-button">View my progress →</button>
+          </div>
+          <div className="welcome-decoration">✦</div>
+        </section>
+
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <h2>Today's Overview</h2>
+              <p>Here's how your day is going.</p>
+            </div>
+            <span className="today-tag">Today · Dec 01</span>
+          </div>
+
+          <div className="stats-grid">
+            <div className="stat-card pink">
+              <span className="stat-icon">💧</span>
+              <p>Water Intake</p>
+              <h2>{water} <small>/ {waterGoal} glasses</small></h2>
+              <div className="progress-track">
+                <div className="progress-fill pink-fill" style={{ width: `${water / waterGoal * 100}%` }} />
+              </div>
+              <span className="stat-caption">Keep yourself hydrated!</span>
+            </div>
+
+            {activities.map((item) => (
+              <div className="stat-card" key={item.name}>
+                <span className="stat-icon">{item.icon}</span>
+                <p>{item.name}</p>
+                <h2>{item.value}</h2>
+                <div className="progress-track">
+                  <div className="progress-fill" style={{ width: `${item.progress}%` }} />
+                </div>
+                <span className="stat-caption">Goal: {item.goal}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-grid">
+          <div className="panel" id="routine">
+            <div className="panel-heading">
+              <div>
+                <h2>Daily Habits</h2>
+                <p>Little habits make a big difference.</p>
+              </div>
+              <span className="panel-icon">♡</span>
+            </div>
+
+            <div className="habit-row">
+              <span>🌅</span>
+              <div><strong>Wake up</strong><p>7:30 AM</p></div>
+              <span className="completed">✓</span>
+            </div>
+
+            <div className="habit-row">
+              <span>🧘</span>
+              <div><strong>Morning exercise</strong><p>20 minutes</p></div>
+              <span className="completed">✓</span>
+            </div>
+
+            <div className="habit-row">
+              <span>📖</span>
+              <div><strong>Read something</strong><p>30 minutes</p></div>
+              <span className="pending">○</span>
+            </div>
+
+            <div className="habit-row">
+              <span>🌙</span>
+              <div><strong>Sleep on time</strong><p>Target: 10:30 PM</p></div>
+              <span className="pending">○</span>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Water Tracker</h2>
+                <p>Every glass counts!</p>
+              </div>
+              <span className="panel-icon">💧</span>
+            </div>
+
+            <h2 className="water-count">{water} / {waterGoal}</h2>
+            <p className="water-caption">Glasses consumed today</p>
+
+            <div className="water-glasses">
+              {Array.from({ length: waterGoal }, (_, i) => (
+                <button
+                  key={i}
+                  className={`glass ${i < water ? 'filled' : ''}`}
+                  onClick={() => setWater(i + 1)}
+                  aria-label={`Record ${i + 1} glasses of water`}
+                >
+                  💧
+                </button>
+              ))}
+            </div>
+
+            <button
+              className="primary-button water-button"
+              onClick={() => setWater(current => Math.min(current + 1, waterGoal))}
+              disabled={water >= waterGoal}
+            >
+              + Add a glass
+            </button>
+          </div>
+        </section>
+
+        <section className="ai-card" id="ai">
+          <div className="ai-icon">✧</div>
+          <div className="ai-content">
+            <span className="ai-label">ELORA AI INSIGHTS</span>
+            <h2>Your personal day companion.</h2>
+            <p>
+              Your daily insights will appear here. Elora AI will analyse
+              your activities and help you discover ways to improve.
+            </p>
+            <button className="ai-button">Explore Elora AI →</button>
+          </div>
+          <div className="ai-decoration">✧</div>
+        </section>
+
+        <footer>
+          Made for better days. <span>♥</span> Powered by Elora.
+        </footer>
+
+      </main>
+    </div>
+  )
+}
+
+export default App
+
